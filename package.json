@@ -1,0 +1,55 @@
+{
+  "name": "casing-design-suite",
+  "version": "1.0.0",
+  "description": "Casing Design Suite - Theoretical & Graphical methods",
+  "main": "main.js",
+  "homepage": "https://github.com/",
+  "author": {
+    "name": "Casing Design",
+    "email": "casing@example.com"
+  },
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.casing.designsuite",
+    "productName": "Casing Design Suite",
+    "directories": { "buildResources": "build", "output": "dist" },
+    "files": ["main.js", "app/**/*"],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": ["nsis", "portable"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "CasingDesignSuite-${version}-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "CasingDesignSuite-${version}-Portable.${ext}"
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.productivity",
+      "target": ["dmg"]
+    },
+    "dmg": {
+      "artifactName": "CasingDesignSuite-${version}-mac-${arch}.${ext}"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Utility",
+      "target": ["AppImage"],
+      "artifactName": "CasingDesignSuite-${version}-linux.${ext}"
+    }
+  }
+}
